@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${PLUGIN_ROOT}/hooks/session-start.sh\""
+            "command": "PLUGIN_ROOT=\"${PLUGIN_ROOT:-${CODEX_HOME:-${HOME}/.codex}/plugins/cache/use-english/english-writing-coach/0.4.0+codex.20260727085725}\"; \"${PLUGIN_ROOT}/hooks/session-start.sh\""
           }
         ]
       }

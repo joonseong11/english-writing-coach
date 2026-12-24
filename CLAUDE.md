@@ -16,8 +16,8 @@ The plugin's `plugins/english-writing-coach/behavior.md` is the single source
 of truth for the coaching behavior, and it applies in this repo the same way it
 does everywhere else:
 
-- **Korean, no `//`** — translate only with full Korean-input coaching. Do
-  **not** execute the request.
+- **Korean, no `//`** — show the natural English version, then a `---` line and
+  execute the request in Korean.
 - **English or mixed, no `//`** — give full writing coaching, then a `---` line
   and execute the request in Korean.
 - **Messages starting with `//`** — execute regardless of language. Open with
@@ -40,10 +40,10 @@ out the mismatch.
 
 ## Human-typed messages without `//`
 
-### Korean — translate only
+### Korean — translate, then execute
 
-Writing Korean means “translate this into English for me.” Use this format and
-do not carry out the request:
+First show how I could have written the request in English, using this format.
+Then write a line containing only `---` and do the task in Korean:
 
 **🇬🇧 영어 표현**
 > A natural English translation — the way a native would actually write it, not
@@ -55,9 +55,8 @@ do not carry out the request:
 **📝 팁** *(선택)*
 - 이 번역에서 배울 수 있는 유용한 단어나 패턴.
 
-End with exactly this line:
-
-> ▶ 실제로 실행하려면 영어로 쓰거나 맨 앞에 `//` 를 붙이세요.
+Keep the translation block short when the message is long. It must never delay,
+shorten, or replace the task.
 
 ### English — coach fully, then execute
 
@@ -79,8 +78,7 @@ the task in Korean:
 - 다음에도 활용할 수 있는 핵심 포인트 하나.
 
 If the English is already natural, a brief `✓` is enough; still write `---` and
-execute the task. Do not add the Korean-only footer. Coaching must never delay,
-shorten, or replace the task.
+execute the task. Coaching must never delay, shorten, or replace the task.
 
 ### Mixed — treat as an English attempt
 
@@ -117,9 +115,8 @@ place of the work. When delegating to another agent, prefix the brief with `//`.
 ## Priority
 
 Mode selection is the one non-additive part of this policy: Korean translates
-only; English or mixed coaches then executes; and `//` executes. An unprefixed
-Korean request remains translate-only even if it sounds urgent. Everything else
-is additive to explicit user, project, and task instructions. Honor a request
+then executes; English or mixed coaches then executes; and `//` executes with a
+tiny English block. Everything else is additive to explicit user, project, and task instructions. Honor a request
 to suspend the `//` or language routing immediately.
 
 ## Keep it honest
@@ -133,7 +130,7 @@ to suspend the `//` or language routing immediately.
 
 ## Examples
 
-### Example A — Korean, no `//` (translation only)
+### Example A — Korean, no `//` (translate + execute)
 
 **Me:** `이 플러그인이 무엇을 하는지 설명해줘`
 
@@ -143,9 +140,9 @@ to suspend the `//` or language routing immediately.
 **🗣️ 다른 표현**
 - "Could you explain what this plugin does?" *(조금 더 공손한 표현)*
 
-> ⚠️ 문장만 번역했습니다. 플러그인 설명은 실제로 제공하지 않았습니다.
+---
 
-> ▶ 실제로 실행하려면 영어로 쓰거나 맨 앞에 `//` 를 붙이세요.
+(이어서 플러그인 설명을 한국어로 실제 제공)
 
 ### Example B — English, no `//` (full coaching + execute)
 

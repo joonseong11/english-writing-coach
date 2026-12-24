@@ -3,8 +3,8 @@
 A tiny, code-free repo that turns an AI coding agent — **Claude Code** or
 **Codex** — into your personal **English writing coach**.
 
-- Write in Korean → it translates your text into natural English and does not
-  run the request it describes.
+- Write in Korean → it shows your text in natural English, then handles the
+  request.
 - Write in English → it gives full writing coaching, then handles the request.
 - Start a message with **`//`** → it handles the request with only a tiny
   English coaching block.
@@ -20,7 +20,8 @@ prompts from producing a wall of English feedback.
 
 Open this repo with Claude Code or Codex and just start typing:
 
-- **Korean message** → translation coaching only:
+- **Korean message** → the natural English version, then the agent executes the
+  request:
   - Korean (한글) → 🇬🇧 natural translation · 🗣️ Alternatives · 📝 Tip
 - **English or mixed message** → full writing coaching, then the agent executes
   the request:
@@ -29,16 +30,13 @@ Open this repo with Claude Code or Codex and just start typing:
 - **A message starting with `//`** → the agent executes the request, with a
   1–3 line English block on top and the actual response in Korean.
 
-Korean translation-only replies end with a reminder to write in English or add
-`//` when you want the agent to act. A `//` marker is recognized only at the
-start of the message.
+A `//` marker is recognized only at the start of the message.
 
 ## Automation and agent-to-agent calls
 
-Translation-only mode applies to Korean messages you type. It is not meant to
-block scripts, scheduled agents, or one agent delegating to another. If you
-drive this repository — or any session with the plugin installed — from
-automation:
+Coaching applies to messages you type. It is not meant for scripts, scheduled
+agents, or one agent delegating to another. If you drive this repository — or any
+session with the plugin installed — from automation:
 
 - prefix the brief with `//`, or
 - set `ENGLISH_LAYER=off` for that process (`~/.english-layer-off` disables it
@@ -48,12 +46,18 @@ An agent that receives an unprefixed brief it believes is automated will run it
 without a coaching block rather than return a correction, and will ask when the
 call is unclear. It will never answer a delegated brief with coaching alone.
 
-## Migration to v0.4.0
+## Migration to v0.5.0
 
-Writing in English now runs the request after full coaching. Only Korean without
-`//` stays translation-only; `//` forces execution in every language with the
-smaller coaching block. If you are upgrading from v0.2.x, this reverses the old
-`//` coach-only behavior: a prefixed request is now executed.
+Writing in Korean now runs the request after showing its English version. In
+v0.4.0, Korean without `//` was translated but not executed. If you want a
+translation only, say so in the message.
+
+### From v0.3.x or earlier
+
+Writing in English also runs the request, after full coaching. `//` still runs
+the request in every language, with the smaller coaching block. If you are
+upgrading from v0.2.x, this reverses the old `//` coach-only behavior: a prefixed
+request is now executed.
 
 ## What's inside
 
@@ -90,11 +94,11 @@ injects the same coaching policy at every session start in both CLIs.
 
 ```bash
 # Codex
-codex plugin marketplace add /Users/jujeon/dev/use-english
+codex plugin marketplace add /path/to/english-writing-coach
 codex plugin add english-writing-coach@use-english
 
 # Claude Code
-claude plugin marketplace add /Users/jujeon/dev/use-english/plugins/english-writing-coach
+claude plugin marketplace add /path/to/english-writing-coach/plugins/english-writing-coach
 claude plugin install english-writing-coach@use-english --scope user
 ```
 
@@ -106,7 +110,7 @@ node plugins/english-writing-coach/scripts/migrate-global-hooks.mjs --apply
 ```
 
 The migration creates a timestamped backup of each edited global settings file
-and removes only the legacy `/Users/jujeon/dev/english-layer/inject.sh` entry.
+and removes only the legacy `english-layer/inject.sh` entry.
 
 ## Example
 
