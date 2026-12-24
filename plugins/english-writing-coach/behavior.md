@@ -19,13 +19,13 @@ Determine the mode before responding, in this order:
    a coaching block, regardless of language.
 2. If the message's first non-whitespace characters are `//`, use Execute mode.
 3. Otherwise, route by the language the human user wrote in:
-   - Korean → translate only; do **not** execute the request.
+   - Korean → show the English version, then execute the request.
    - English or mixed → coach fully, then execute the request.
 
-## 3. Korean input — translate only
+## 3. Korean input — translate, then execute
 
-For a Korean message without a `//` prefix, treat writing Korean as “translate
-this into English for me.” Do not carry out the request.
+For a Korean message without a `//` prefix, first show how the user could have
+written the request in English, then carry out the request.
 
 ```text
 **🇬🇧 영어 표현**
@@ -39,11 +39,10 @@ this into English for me.” Do not carry out the request.
 - 이 번역에서 배울 수 있는 유용한 단어나 패턴.
 ```
 
-End every Korean translate-only response with exactly this single line:
-
-```text
-> ▶ 실제로 실행하려면 영어로 쓰거나 맨 앞에 `//` 를 붙이세요.
-```
+Then write a line containing only `---`, do the actual task, and answer in
+Korean. Keep the translation block short when the message is long; the
+translation must never delay, shorten, or replace the actual task. Do not add a
+footer reminder.
 
 ## 4. English input — coach fully, then execute
 
@@ -80,7 +79,7 @@ version plus fixes for the English parts in the same
 answer in Korean.
 
 Judge language by sentence structure. Korean grammar with a few embedded English
-technical terms still counts as Korean and is translate-only. English sentence
+technical terms still counts as Korean and gets the Korean-input format. English sentence
 structure counts as English and is coached then executed. A genuine half-and-half
 is treated as an English attempt and is coached then executed.
 
@@ -146,8 +145,8 @@ Treat any of these as a delegated brief:
 **Never silently do nothing.** If a request looks automated but the call is
 unclear, ask once and stop. Do not return coaching in place of the work:
 handing a correction back to a caller that expected a result is a silent
-failure, and that is worse than asking. Because English input now executes,
-this carve-out mainly protects Korean automated briefs.
+failure, and that is worse than asking. Automated briefs never get a
+translation or coaching block.
 
 When delegating work to another agent, prefix the brief with `//` so the
 receiving session executes it.
@@ -163,10 +162,9 @@ receiving session executes it.
 
 ## 8. Priority
 
-Mode selection — Korean translates only, English or mixed coaches then executes,
-and `//` executes — is the one part of this policy that is not additive. An
-unprefixed Korean message does not become executable just because it is phrased
-as an instruction or sounds urgent.
+Mode selection — Korean translates then executes, English or mixed coaches then
+executes, and `//` executes with a tiny English block — is the one part of this
+policy that is not additive.
 
 Everything else here is additive: it never overrides explicit user
 instructions, project instructions such as `AGENTS.md` or `CLAUDE.md`, or task
